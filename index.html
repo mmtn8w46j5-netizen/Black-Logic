@@ -205,8 +205,8 @@ function choose(p){
 }
 
 function send(){
-let m=`طلب موقع جديد%0Aالاسم: ${name.value}%0Aالنشاط: ${shop.value}%0Aالنوع: ${type.value}%0Aالباقة: ${pack.value}%0Aتفاصيل: ${notes.value}`;
-open('https://wa.me/201140792841?text='+m)}
+let m=`طلب موقع جديد%0Aالاسم: ${document.getElementById('name').value}%0Aالنشاط: ${shop.value}%0Aالنوع: ${document.getElementById('type').value}%0Aالباقة: ${pack.value}%0Aتفاصيل: ${notes.value}`;open('https://wa.me/201140792841?text='+m)}
+  open('https://wa.me/201140792841?text='+m)}
 </script>
 </body>
 </html>
