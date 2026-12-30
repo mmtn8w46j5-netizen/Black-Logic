@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Black Logic | مواقع محلات ومنيو مطاعم</title>
+<meta name="description" content="بنعمل مواقع محلات ومنيو مطاعم QR، الزبون يطلب واتساب وانت تتحكم من موبايلك. الدفع مرة واحدة مش اشتراك سنوي.">
+<meta property="og:title" content="Black Logic | عندك محل؟ خلي زباينك يطلبوا واتساب">
+<meta property="og:description" content="مواقع محلات ومنيو مطاعم بأسعار تبدأ من 1,999 جنيه، ولوحة تحكم من موبايلك.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://black-logic.424kvvsztn.workers.dev">
+<meta property="og:image" content="https://black-logic.424kvvsztn.workers.dev/cert-kian.jpeg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
 html{scroll-behavior:smooth}
@@ -23,11 +30,12 @@ h1{font-size:42px;line-height:1.4;margin:20px 0 8px}h1 span{color:#38bdf8}
 .typing::after{content:'|';color:#38bdf8;animation:blink .7s infinite}
 @keyframes blink{50%{opacity:0}}
 .hero p{color:#aab;max-width:600px;margin:auto}
-.btn{display:inline-block;padding:13px 30px;border-radius:30px;text-decoration:none;font-weight:700;margin:18px 5px 0;transition:.3s}
+.btn{display:inline-block;padding:13px 30px;border-radius:30px;text-decoration:none;font-weight:700;margin:18px 5px 0;transition:.3s;cursor:pointer;border:0;font-size:16px}
 .btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 28px #0ea5e955}
 .b1{background:linear-gradient(90deg,#0ea5e9,#6366f1,#0ea5e9);background-size:200%;color:#fff;animation:grad 4s linear infinite}
 @keyframes grad{to{background-position:200%}}
-.b2{border:1px solid #334;color:#fff}
+.b2{border:1px solid #334;color:#fff;background:transparent}
+.packBtn{width:100%;margin:18px 0 0;text-align:center}
 h2{text-align:center;font-size:30px;margin:55px 0 8px}
 .sub{text-align:center;color:#99a;margin-bottom:28px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -44,10 +52,16 @@ h2{text-align:center;font-size:30px;margin:55px 0 8px}
 .step{display:flex;gap:16px;background:#0b1120;border:1px solid #1c2740;border-radius:16px;padding:18px;margin-bottom:12px;transition:.3s}
 .step:hover{transform:translateX(-6px);border-color:#0ea5e9}
 .num{font-size:26px;font-weight:900;color:#38bdf8}
+.faq{background:#0b1120;border:1px solid #1c2740;border-radius:16px;margin-bottom:12px;overflow:hidden}
+.faq button{width:100%;background:none;border:0;color:#fff;text-align:right;padding:18px;font-size:17px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq .arr{color:#38bdf8;transition:.3s}
+.faq.open .arr{transform:rotate(180deg)}
+.faq .ans{max-height:0;overflow:hidden;transition:max-height .4s ease;color:#aab;padding:0 18px}
+.faq.open .ans{max-height:200px;padding-bottom:18px}
 input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #26334f;background:#0b1120;color:#fff;margin-bottom:12px;font-size:16px;transition:.3s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#0ea5e9;box-shadow:0 0 0 3px #0ea5e933}
-button{width:100%;padding:15px;border:0;border-radius:30px;background:linear-gradient(90deg,#0ea5e9,#6366f1);color:#fff;font-size:17px;font-weight:800;cursor:pointer;transition:.3s}
-button:hover{transform:scale(1.02)}
+.submit{width:100%;padding:15px;border:0;border-radius:30px;background:linear-gradient(90deg,#0ea5e9,#6366f1);color:#fff;font-size:17px;font-weight:800;cursor:pointer;transition:.3s}
+.submit:hover{transform:scale(1.02)}
 .wa{position:fixed;bottom:20px;left:20px;background:#22c55e;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:9;animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #22c55e88}70%{box-shadow:0 0 0 18px transparent}100%{box-shadow:0 0 0 0 transparent}}
 footer{text-align:center;color:#778;padding:40px 20px;font-size:14px}
@@ -98,19 +112,23 @@ footer{text-align:center;color:#778;padding:40px 20px;font-size:14px}
 <div class="grid">
 <div class="card reveal"><h3>منيو المطعم</h3><div class="old">3,999 جنيه</div>
 <div class="price">1,999 جنيه</div>
-<ul><li>✅ منيو QR بالأصناف والصور</li><li>✅ طلب واتساب</li><li>✅ تعديل الأسعار بنفسك</li></ul></div>
+<ul><li>✅ منيو QR بالأصناف والصور</li><li>✅ طلب واتساب</li><li>✅ تعديل الأسعار بنفسك</li></ul>
+<button class="btn b2 packBtn" onclick="choose('منيو المطعم')">اطلب الباقة دي</button></div>
 
 <div class="card reveal"><h3>الأساسية</h3><div class="old">6,999 جنيه</div>
 <div class="price">3,499 جنيه</div>
-<ul><li>✅ عرض منتجات وأسعار</li><li>✅ طلب واتساب</li><li>✅ متوافق مع الموبايل</li><li>✅ دعم شهر مجانًا</li></ul></div>
+<ul><li>✅ عرض منتجات وأسعار</li><li>✅ طلب واتساب</li><li>✅ متوافق مع الموبايل</li><li>✅ دعم شهر مجانًا</li></ul>
+<button class="btn b2 packBtn" onclick="choose('الأساسية')">اطلب الباقة دي</button></div>
 
 <div class="card hot reveal"><div class="tag">الأكثر طلبًا</div><h3>المتقدمة</h3>
 <div class="old">10,999 جنيه</div><div class="price">5,499 جنيه</div>
-<ul><li>✅ كل الأساسية</li><li>✅ لوحة تحكم كاملة</li><li>✅ بحث وفلاتر وسلة شراء</li><li>✅ دعم شهر مجانًا</li></ul></div>
+<ul><li>✅ كل الأساسية</li><li>✅ لوحة تحكم كاملة</li><li>✅ بحث وفلاتر وسلة شراء</li><li>✅ دعم شهر مجانًا</li></ul>
+<button class="btn b1 packBtn" onclick="choose('المتقدمة')">اطلب الباقة دي</button></div>
 
 <div class="card reveal"><h3>الكاملة</h3><div class="old">16,999 جنيه</div>
 <div class="price">8,499 جنيه</div>
-<ul><li>✅ كل المتقدمة</li><li>✅ حجز صيانة وحساب تقسيط</li><li>✅ مزامنة على كل الأجهزة</li><li>✅ دعم 3 شهور مجانًا</li></ul></div>
+<ul><li>✅ كل المتقدمة</li><li>✅ حجز صيانة وحساب تقسيط</li><li>✅ مزامنة على كل الأجهزة</li><li>✅ دعم 3 شهور مجانًا</li></ul>
+<button class="btn b2 packBtn" onclick="choose('الكاملة')">اطلب الباقة دي</button></div>
 </div>
 <p class="sub" style="margin-top:18px">الدفع 50% مقدم و50% عند التسليم، كاش أو محفظة أو إنستاباي</p>
 
@@ -120,13 +138,29 @@ footer{text-align:center;color:#778;padding:40px 20px;font-size:14px}
 <div class="step reveal"><div class="num">03</div><div><b>التصميم والتنفيذ</b><br>بنبني الموقع ونتابعه معاك خطوة بخطوة</div></div>
 <div class="step reveal"><div class="num">04</div><div><b>إطلاق الموقع</b><br>تستلم اللينك ولوحة التحكم وتبدأ تستقبل طلبات</div></div>
 
+<h2>أسئلة شائعة</h2><p class="sub">كل اللي محتاج تعرفه قبل ما تبدأ</p>
+<div class="faq reveal"><button onclick="this.parentElement.classList.toggle('open')">الموقع بياخد وقت قد إيه؟<span class="arr">▼</span></button>
+<div class="ans">من 3 لـ 7 أيام حسب الباقة وعدد المنتجات، وبنتابع معاك خطوة بخطوة لحد الإطلاق.</div></div>
+
+<div class="faq reveal"><button onclick="this.parentElement.classList.toggle('open')">الدفع إزاي؟ فيه اشتراك سنوي؟<span class="arr">▼</span></button>
+<div class="ans">الدفع مرة واحدة بس، 50% مقدم و50% عند التسليم، كاش أو محفظة أو إنستاباي. مفيش اشتراك سنوي.</div></div>
+
+<div class="faq reveal"><button onclick="this.parentElement.classList.toggle('open')">أقدر أعدل الأسعار والمنتجات بنفسي؟<span class="arr">▼</span></button>
+<div class="ans">أيوه، في الباقات اللي فيها لوحة تحكم بتضيف وتعدل وتمسح من موبايلك في ثواني، وبنعلمك عليها عند التسليم.</div></div>
+
+<div class="faq reveal"><button onclick="this.parentElement.classList.toggle('open')">الزبون هيطلب إزاي؟<span class="arr">▼</span></button>
+<div class="ans">الزبون بيختار منتجاته من الموقع ويدوس طلب، فتوصلك رسالة واتساب جاهزة فيها الطلب كله باسمه وعنوانه.</div></div>
+
+<div class="faq reveal"><button onclick="this.parentElement.classList.toggle('open')">لو حصلت مشكلة بعد التسليم؟<span class="arr">▼</span></button>
+<div class="ans">عندك دعم مجاني شهر في أغلب الباقات، و3 شهور في الباقة الكاملة، بتكلمنا واتساب ونحلها على طول.</div></div>
+
 <h2 id="order">جاهز تبدأ؟</h2><p class="sub">املى البيانات وهنكلمك واتساب</p>
 <input id="name" placeholder="الاسم بالكامل">
 <input id="shop" placeholder="اسم النشاط التجاري">
 <select id="type"><option>نوع النشاط</option><option>محل</option><option>مطعم</option><option>متجر إلكتروني</option><option>أخرى</option></select>
 <select id="pack"><option>الباقة المختارة</option><option>منيو المطعم</option><option>الأساسية</option><option>المتقدمة</option><option>الكاملة</option></select>
 <textarea id="notes" placeholder="تفاصيل إضافية عن المشروع"></textarea>
-<button onclick="send()">إرسال الطلب عبر واتساب</button>
+<button class="submit" onclick="send()">إرسال الطلب عبر واتساب</button>
 </div>
 
 <footer>Black Logic © 2026<br>بنخدم جميع أنحاء مصر 🇪🇬</footer>
@@ -153,6 +187,12 @@ const obs=new IntersectionObserver(es=>{
   es.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('show'),i*110); obs.unobserve(e.target);} });
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(x=>obs.observe(x));
+
+function choose(p){
+  document.getElementById('pack').value=p;
+  document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>document.getElementById('name').focus(),700);
+}
 
 function send(){
 let m=`طلب موقع جديد%0Aالاسم: ${name.value}%0Aالنشاط: ${shop.value}%0Aالنوع: ${type.value}%0Aالباقة: ${pack.value}%0Aتفاصيل: ${notes.value}`;
