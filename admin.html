@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إضافة عمل | Black Logic</title>
+<style>
+body{font-family:Tahoma,Arial;background:#0b0b12;color:#fff;margin:0;padding:20px}
+.box{max-width:520px;margin:auto;background:#151522;padding:22px;border-radius:16px}
+input,textarea{width:100%;box-sizing:border-box;margin:8px 0;padding:13px;border-radius:10px;border:1px solid #333;background:#0b0b12;color:#fff;font-size:16px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#6c3df4;color:#fff;font-size:17px;cursor:pointer}
+.work{background:#0b0b12;border:1px solid #333;border-radius:12px;padding:14px;margin:10px 0}
+.del{background:#c62828;margin-top:8px}
+a{color:#b79cff}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>إضافة عمل جديد 💼</h2>
+<input id="pass" type="password" placeholder="الباسورد">
+<input id="icon" placeholder="أيقونة العمل، مثال 🛒 أو 🍽️">
+<input id="title" placeholder="اسم العمل">
+<textarea id="desc" placeholder="وصف قصير للعمل"></textarea>
+<input id="link" placeholder="لينك العمل">
+<button onclick="addWork()">نشر العمل</button>
+<p id="msg"></p>
+<h3>الأعمال المنشورة</h3>
+<div id="list"></div>
+</div>
+<script>
+async function loadWorks(){
+  const works = await (await fetch("/api/works")).json();
+  document.getElementById("list").innerHTML = works.map(w => `
+    <div class="work">
+      <b>${w.icon || "💼"} ${w.title}</b>
+      <p>${w.desc || ""}</p>
+      <a href="${w.link}" target="_blank">فتح العمل</a>
+      <button class="del" onclick="delWork(${w.id})">حذف</button>
+    </div>`).join("") || "<p>لسه مفيش أعمال منشورة</p>";
+}
+async function addWork(){
+  const body = {
+    icon: icon.value, title: title.value,
+    desc: desc.value, link: link.value
+  };
+  const r = await fetch("/api/works", {
+    method:"POST",
+    headers:{"Content-Type":"application/json","x-password":pass.value},
+    body: JSON.stringify(body)
+  });
+  msg.textContent = r.ok ? "اتنشر العمل ✅" : "الباسورد غلط ❌";
+  if(r.ok){ title.value=desc.value=link.value=icon.value=""; loadWorks(); }
+}
+async function delWork(id){
+  const r = await fetch("/api/works", {
+    method:"DELETE",
+    headers:{"Content-Type":"application/json","x-password":pass.value},
+    body: JSON.stringify({id})
+  });
+  msg.textContent = r.ok ? "اتحذف ✅" : "اكتب الباسورد الأول ❌";
+  if(r.ok) loadWorks();
+}
+loadWorks();
+</script>
+</body>
+</html>
