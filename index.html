@@ -129,7 +129,7 @@ footer{text-align:center;padding:34px 20px 110px;color:#8a7f63;border-top:1px so
 <section id="works" class="container">
   <h2 class="title">أعمالي <span>السابقة</span></h2>
   <p class="sub">نماذج من المواقع اللي أقدر أنفذها لك</p>
-  <div class="grid">
+  <div class="grid" id="worksGrid">
    <a class="card reveal" style="max-width:380px;width:100%;margin:auto" href="https://3m-shop.424kvvsztn.workers.dev/?v=123" target="_blank">
 <img src="3m.jpeg" style="width:100%;border-radius:14px;margin-bottom:14px" alt="متجر 3M">  <h3>متجر 3M</h3>
   <p>متجر إلكتروني لعرض المنتجات والطلب على واتساب.</p>
@@ -207,12 +207,8 @@ footer{text-align:center;padding:34px 20px 110px;color:#8a7f63;border-top:1px so
     <div class="card reveal"><div class="icon">⭐⭐⭐⭐⭐</div><p>"شكل الموقع فخم وخلّى العملاء تثق في الشغل من أول ما يشوفوه."</p><h3>عميل Black Logic</h3></div>
   </div>
 </section>
-<section class="container" id="works">
-  <h2 class="title">أعمالنا <span>السابقة</span> 💼</h2>
-  <p class="sub">نماذج شغالة، افتح وجرب بنفسك</p>
-  <div class="grid" id="worksGrid"></div>
-</section>
-  <section id="order" class="container">
+
+    <section id="order" class="container">
   <h2 class="title">اطلب <span>موقعك</span></h2>
   <p class="sub">املى البيانات وهيتبعت لي طلبك على واتساب</p>
   <form onsubmit="send();return false">
@@ -285,12 +281,8 @@ function send(){
 </script>
 <script>
 fetch("/api/works").then(r => r.json()).then(works => {
-  if (!works.length) works = [
-    {icon:"🛒", title:"متجر 3M", desc:"متجر إلكتروني، العميل يطلب والطلب يوصل واتساب جاهز.", link:"https://3m-shop.424kvvsztn.workers.dev"},
-    {icon:"🍽️", title:"منيو مطعم إلكتروني", desc:"منيو بالمقاسات والأسعار، والطلب يوصل واتساب بالاسم والعنوان.", link:"https://mmtn8w46j5-netizen.github.io/restaurant-demo/"}
-  ];
-  document.getElementById("worksGrid").innerHTML = works.map(w => `
-    <div class="card reveal">
+  document.getElementById("worksGrid").innerHTML += works.map(w => `
+    <div class="card">
       <div class="icon">${w.icon || "💼"}</div>
       <h3>${w.title}</h3>
       <p>${w.desc || ""}</p>
