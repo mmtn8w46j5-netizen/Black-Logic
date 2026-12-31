@@ -17,8 +17,8 @@ a{color:#b79cff}
 <body>
 <div class="box">
 <h2>إضافة عمل جديد 💼</h2>
-<input id="pass" type="password" placeholder="الباسورد">
-<input id="icon" placeholder="أيقونة العمل، مثال 🛒 أو 🍽️">
+<input id="pass" type="hidden">
+  <input id="icon" placeholder="أيقونة العمل، مثال 🛒 أو 🍽️">
 <input id="title" placeholder="اسم العمل">
 <textarea id="desc" placeholder="وصف قصير للعمل"></textarea>
 <input id="link" placeholder="لينك العمل">
@@ -28,6 +28,7 @@ a{color:#b79cff}
 <div id="list"></div>
 </div>
 <script>
+  document.getElementById('pass').value=sessionStorage.getItem('pass')||'';
 async function loadWorks(){
   const works = await (await fetch("/api/works")).json();
   document.getElementById("list").innerHTML = works.map(w => `
