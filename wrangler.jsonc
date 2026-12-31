@@ -1,8 +1,15 @@
 {
   "name": "black-logic",
-  "compatibility_date": "2026-01-01",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-11",
   "assets": {
-    "directory": "./"
-  }
+    "directory": "./",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "WORKS",
+      "id": "8b5fdc847f2f41aa939acb4b9f74ac87"
+    }
+  ]
 }
-
